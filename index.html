@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Laboratorio interactivo de circuitos RLC serie para Formación Profesional. Calcula impedancias, corriente, tensión, potencia y resonancia.">
+  <meta name="theme-color" content="#102239">
+  <title>Laboratorio RLC serie | FP Electrónica</title>
+  <style>
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#142942;background:#f2f5f9;font-size:16px;line-height:1.45;font-synthesis:none;--ink:#172e47;--muted:#60748a;--blue:#1570c5;--orange:#af481f;--teal:#087e84;--purple:#6e3fc5;--border:#dfe6ee;--navy:#102239;--card:#fff}
+*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button,select{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #6ca5de;outline-offset:3px}sub{font-size:.72em;line-height:0}h1,h2,p{margin:0}button{border:0}.topbar{background:var(--navy);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:19px max(24px,calc((100vw - 1410px)/2));gap:20px;min-height:84px}.brand{display:flex;align-items:center;gap:12px}.brand-icon{width:45px;height:45px;display:grid;place-items:center;background:#28445e;border:1px solid #466a87;border-radius:12px;color:#99d9ff}.brand-icon svg{width:40px}.brand-title{font-size:22px;font-weight:760;letter-spacing:-.6px}.brand-title span{color:#8ed2fd}.brand-subtitle{color:#b5c7db;letter-spacing:.085em;font-size:11px;font-weight:650;margin-top:3px}.header-tag{font-size:12px;font-weight:650;letter-spacing:.075em;color:#d4e4f4;display:flex;gap:10px;align-items:center;white-space:nowrap}.header-tag span{width:4px;height:4px;border-radius:50%;background:#a7c7e4}.workspace{width:min(1410px,calc(100% - 48px));margin:auto}.intro{display:flex;justify-content:space-between;align-items:end;gap:18px;padding:31px 0 25px}.eyebrow{font-size:12px;letter-spacing:.13em;color:#32628f;font-weight:750;margin-bottom:5px}.intro h1{font-size:clamp(29px,3vw,39px);line-height:1.14;letter-spacing:-1.3px}.intro p{font-size:15px;color:var(--muted);margin-top:7px}.button{display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:650;border-radius:9px;min-height:42px;padding:10px 15px;flex-shrink:0}.button svg{width:19px;height:19px}.secondary{background:white;border:1px solid #cbd9e6;color:#385976;box-shadow:0 2px 3px #10223906}.secondary:hover{background:#e7f2fb;border-color:#94b4d2}.workspace-grid{display:grid;grid-template-columns:310px minmax(0,1fr);gap:22px;align-items:start}.sidebar,.results{display:grid;gap:19px;min-width:0}.card{background:var(--card);border:1px solid var(--border);border-radius:13px;box-shadow:0 3px 12px #243a4b06;min-width:0}.parameters,.circuit-card,.data-card{padding:21px}.card-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:18px}.card-heading h2{font-size:18px;font-weight:730;letter-spacing:-.3px}.card-heading p{color:var(--muted);font-size:13px;margin-top:4px}.mini-tag{color:#38658b;background:#eef5fb;font-size:10px;font-weight:750;letter-spacing:.07em;padding:5px 8px;border-radius:6px;line-height:1.2}.field{margin-bottom:16px}.field>label{display:flex;align-items:center;gap:9px;color:#3b536b;font-size:14px;font-weight:600;margin-bottom:7px}.symbol{color:#194768;font-size:15px;min-width:23px;font-weight:730;font-family:Georgia,serif;font-style:italic}.input-group{display:flex;border:1px solid #c9d6e2;border-radius:8px;overflow:hidden;background:#fbfcfe;align-items:stretch}.input-group:focus-within{border-color:#407eaf;box-shadow:0 0 0 3px #1570c51f}.input-group input{width:100%;min-width:0;outline:none;border:0;background:transparent;color:var(--ink);font-weight:650;padding:10px 12px;height:44px;font-size:17px;font-variant-numeric:tabular-nums}.input-group input:disabled{color:#486078;background:#edf3f8;opacity:1}.input-group select{appearance:none;min-width:70px;padding:0 27px 0 10px;border:0;border-left:1px solid #d6e1eb;background:#f2f6fa url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%23536f86' stroke-width='1.5' d='m1 1 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 9px center;color:#456079;font-size:14px;font-weight:650}.field-hint{margin-top:6px;font-size:12px;color:#1b678e}.res-control{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#edf5fc;border:1px solid #d3e6f5;padding:13px 11px;border-radius:9px;margin-top:19px}.res-label{font-size:14px;font-weight:730;color:#1f537c}.res-control p{font-size:12px;color:#4b6580;margin-top:4px}.switch{display:inline-flex;flex-shrink:0;position:relative;width:45px;height:26px;cursor:pointer}.switch input{position:absolute;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.switch>span:first-of-type{background:#9cadbc;border-radius:99px;width:100%;transition:.2s;pointer-events:none}.switch>span:first-of-type:before{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:white;box-shadow:0 2px 4px #172e4733;transition:.2s}.switch input:checked+span{background:#176eb4}.switch input:checked+span:before{transform:translateX(19px)}.switch input:focus-visible+span{outline:3px solid #5b97cb;outline-offset:3px}.live-state{display:flex;align-items:center;gap:8px;color:#657c8d;font-size:12px;margin-top:17px}.live-dot{height:8px;width:8px;border-radius:50%;background:#209784}.error{background:#fff0ef;color:#a52c20;border-radius:7px;padding:10px;font-size:13px;margin-top:12px}.circuit-card .card-heading{margin-bottom:6px}.circuit{width:100%;height:auto;display:block}.circuit-note{color:var(--muted);font-size:13px;padding:10px 0 0;border-top:1px solid #edf1f5}.summary-grid{display:grid;grid-template-columns:1fr 1fr 1.12fr;gap:14px}.metric{padding:18px 17px;min-width:0}.metric-label{font-size:13px;color:#60768a;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:4px;line-height:1.35}.metric-label span{font-family:Georgia,serif;font-size:18px;font-style:italic;color:#326b92}.metric-value{font-size:clamp(23px,2.1vw,30px);letter-spacing:-1.2px;font-weight:740;font-variant-numeric:tabular-nums;margin:9px 0 4px;white-space:nowrap;color:#153a5c}.metric-detail{color:#60748a;font-size:13px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.resonance-metric{background:#f3f9ff;border-color:#cddff0}.phasor-card{padding:21px 22px 0}.phasor-heading{margin-bottom:11px;align-items:center}.status-pill{display:inline-flex;align-items:center;justify-content:center;border-radius:20px;background:#edf1f5;color:#465c70;padding:7px 12px;font-size:12px;font-weight:720;white-space:nowrap}.status-pill.inductivo{color:#9e451d;background:#fff0e7}.status-pill.capacitivo{color:#096d75;background:#e4f5f5}.status-pill.resistivo{color:#236845;background:#e7f6ec}.phasor-layout{display:grid;grid-template-columns:minmax(0,1fr) 165px;gap:18px;align-items:stretch}.plot-wrap{border:1px solid #dfe7ef;border-radius:9px;overflow:hidden;background:#fbfdff;min-width:0;display:grid;place-items:center}.plot-wrap svg{display:block;width:100%;height:auto;min-height:225px}.phasor-legend{display:grid;align-content:center;gap:12px;padding:6px 0}.legend-row{display:flex;gap:10px;align-items:flex-start;border-bottom:1px solid #edf1f5;padding-bottom:9px}.legend-row:last-child{border-bottom:0;padding-bottom:0}.swatch{flex-shrink:0;width:10px;height:10px;border-radius:3px;display:block;margin-top:5px}.swatch.vr{background:var(--blue)}.swatch.vl{background:var(--orange)}.swatch.vc{background:var(--teal)}.swatch.vs{background:var(--purple)}.legend-row span{font-size:12px;font-weight:600;color:#60748a;display:block}.legend-row strong{display:block;font-size:19px;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.45px}.legend-row small{font-size:12px;color:#6b8190}.plot-footer{border-top:1px solid #e6edf3;margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:14px 0;color:#526b81;font-size:13px}.formula-inline{white-space:nowrap;font-family:Georgia,serif;color:#42678c;font-size:16px}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.data-list{margin:0}.data-list>div{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #edf1f5;min-height:43px}.data-list>div:last-child{border-bottom:0}.data-list dt{font-size:13px;color:#5a7187}.data-list dd{margin:0;font-size:14px;font-weight:670;color:#193e60;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.data-list .emph{background:#f0f6fc;border:0;padding:10px;margin:6px -9px;border-radius:7px}.pf-bar{padding-top:12px}.pf-track{background:#e4ebf2;height:8px;border-radius:10px;overflow:hidden}.pf-track>div{background:linear-gradient(90deg,#2985c6,#3aa397);height:100%;width:0;transition:.2s}.pf-labels{display:flex;justify-content:space-between;gap:6px;font-size:12px;color:#62788a;margin-top:7px}.calculations{padding:0 21px 18px}.calculations summary{display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;list-style:none;padding:17px 0 0;font-weight:720;font-size:17px}.calculations summary::-webkit-details-marker{display:none}.summary-action{font-size:13px;color:#3b6d99;font-weight:600;display:flex;align-items:center;gap:8px}.summary-action:after{content:"";display:block;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-right:4px}.calculations[open] .summary-action:after{transform:rotate(225deg)}.formula-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;margin-top:17px}.formula-grid>div{background:#f8fafc;border:1px solid #e6edf3;border-radius:9px;padding:12px;overflow-wrap:anywhere}.formula-grid strong{font-size:14px;color:#284f71;display:block;margin-bottom:8px}.formula-grid code{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:12px;color:#49627b;display:block;margin-top:5px;line-height:1.6}.formula-grid code[id]{color:#145d91;font-weight:690}.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}footer{display:flex;justify-content:space-between;align-items:center;padding:24px 0;color:#718499;gap:15px;font-size:12px}.invalid-results .metric-value,.invalid-results .metric-detail,.invalid-results .phasor-layout,.invalid-results .data-list,.invalid-results .formula-grid{opacity:.42}.invalid-results .status-pill{background:#fde8e5;color:#a52c20}.invalid-results .plot-footer{opacity:.55}
+@media(max-width:1130px){.workspace-grid{grid-template-columns:280px minmax(0,1fr);gap:18px}.workspace{width:calc(100% - 36px)}.parameters,.circuit-card,.data-card{padding:17px}.phasor-layout{grid-template-columns:minmax(0,1fr) 139px;gap:12px}.metric{padding:14px}.metric-label{font-size:12px}.metric-value{font-size:24px}.detail-grid{gap:13px}.data-list dt{font-size:12px}.data-list dd{font-size:13px}.plot-footer .formula-inline{display:none}}
+@media(max-width:860px){.topbar{padding:15px 18px}.header-tag{display:none}.workspace-grid{grid-template-columns:1fr}.sidebar{grid-template-columns:1.25fr 1fr;align-items:start}.parameters form{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.res-control{grid-column:1/-1;margin-top:1px}.error{grid-column:1/-1}.field{margin-bottom:11px}.results{gap:15px}.summary-grid{gap:10px}.workspace{width:calc(100% - 30px)}.intro{padding:24px 0 19px;align-items:flex-start}.intro p{font-size:14px}.metric-value{font-size:clamp(20px,4vw,27px)}.plot-footer .formula-inline{display:block}}
+@media(max-width:565px){.brand-title{font-size:20px}.brand-subtitle{font-size:9px}.intro{display:block}.intro .button{margin-top:14px}.sidebar{grid-template-columns:1fr}.circuit-card{display:none}.parameters form{grid-template-columns:1fr 1fr}.parameters .field:first-child{grid-column:1/-1}.res-control{margin-top:3px}.summary-grid{grid-template-columns:1fr 1fr}.resonance-metric{grid-column:1/-1}.phasor-card{padding:17px 14px 0}.phasor-heading{align-items:flex-start}.phasor-heading h2{font-size:17px}.status-pill{padding:6px 8px;font-size:11px}.phasor-layout{grid-template-columns:1fr}.phasor-legend{grid-template-columns:1fr 1fr;padding:0 4px;gap:12px}.legend-row{border:0;padding:0}.plot-wrap svg{min-height:unset}.plot-footer{display:block}.plot-footer .formula-inline{display:block;margin-top:7px}.detail-grid,.formula-grid{grid-template-columns:1fr}.data-list dt{font-size:13px}footer{align-items:flex-start;flex-direction:column;gap:4px}.intro h1{font-size:30px}}
+
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-icon" aria-hidden="true"><svg viewBox="0 0 42 42"><path d="M4 23h7l4-12 9 23 5-11h9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="brand-title">Laboratorio <span>RLC</span></div><div class="brand-subtitle">ELECTRÓNICA APLICADA · FORMACIÓN PROFESIONAL</div></div></div>
+    <div class="header-tag">CA SINUSOIDAL <span></span> RÉGIMEN PERMANENTE</div>
+  </header>
+  <main class="workspace">
+    <section class="intro"><div><div class="eyebrow">SIMULACIÓN INTERACTIVA</div><h1>Circuito RLC serie</h1><p>Modifica los parámetros y observa cómo cambian las magnitudes eléctricas y los fasores.</p></div><button id="reset" class="button secondary" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.6 6.4M3 4v7h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Restablecer ejemplo</button></section>
+    <div class="workspace-grid">
+      <aside class="sidebar">
+        <section class="card parameters">
+          <div class="card-heading"><div><h2>Parámetros</h2><p>Valores eficaces y unidades SI</p></div><span class="mini-tag">ENTRADA</span></div>
+          <form id="parameters" novalidate>
+            <div class="field"><label for="vs"><span class="symbol">V<sub>s</sub></span> Tensión de fuente</label><div class="input-group"><input id="vs" type="number" value="20" min="0" step="any" inputmode="decimal"><select id="vs-unit" aria-label="Unidad de tensión"><option value="1">V</option><option value="0.001">mV</option><option value="1000">kV</option></select></div></div>
+            <div class="field"><label for="f"><span class="symbol">f</span> Frecuencia</label><div class="input-group"><input id="f" type="number" value="5" min="0" step="any" inputmode="decimal"><select id="f-unit" aria-label="Unidad de frecuencia"><option value="1">Hz</option><option value="1000" selected>kHz</option><option value="1000000">MHz</option></select></div><div id="frequency-hint" class="field-hint" hidden>Frecuencia fijada en la resonancia.</div></div>
+            <div class="field"><label for="r"><span class="symbol">R</span> Resistencia</label><div class="input-group"><input id="r" type="number" value="4" min="0" step="any" inputmode="decimal"><select id="r-unit" aria-label="Unidad de resistencia"><option value="1">Ω</option><option value="1000" selected>kΩ</option><option value="1000000">MΩ</option></select></div></div>
+            <div class="field"><label for="l"><span class="symbol">L</span> Inductancia</label><div class="input-group"><input id="l" type="number" value="150" min="0" step="any" inputmode="decimal"><select id="l-unit" aria-label="Unidad de inductancia"><option value="1">H</option><option value="0.001" selected>mH</option><option value="0.000001">µH</option></select></div></div>
+            <div class="field"><label for="c"><span class="symbol">C</span> Capacidad</label><div class="input-group"><input id="c" type="number" value="16" min="0" step="any" inputmode="decimal"><select id="c-unit" aria-label="Unidad de capacidad"><option value="1">F</option><option value="0.001">mF</option><option value="0.000001">µF</option><option value="0.000000001" selected>nF</option><option value="0.000000000001">pF</option></select></div></div>
+            <div class="res-control"><div><label for="resonance" class="res-label">Modo resonancia</label><p>Fija f = f₀ automáticamente.</p></div><label class="switch"><input id="resonance" type="checkbox"><span aria-hidden="true"></span><span class="sr-only">Activar resonancia</span></label></div>
+            <p class="error" id="error" role="alert" hidden></p>
+          </form>
+          <div class="live-state"><span class="live-dot"></span> Cálculo en tiempo real</div>
+        </section>
+        <section class="card circuit-card"><div class="card-heading"><div><h2>Esquema eléctrico</h2><p>Conexión serie ideal</p></div></div>
+          <svg class="circuit" viewBox="0 0 292 160" role="img" aria-label="Circuito serie con generador de corriente alterna, resistencia, bobina y condensador">
+            <g fill="none" stroke="#6e8295" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M30 63V27H72M124 27h17M201 27h52v29M253 79v43H30V103"/><circle cx="30" cy="83" r="20"/><path d="M18 83c4-13 9-13 12 0s9 13 12 0"/><path d="M72 27l5-8 9 16 9-16 9 16 9-16 9 8h2" stroke="#1570c5"/><path d="M141 27c0-15 15-15 15 0 0-15 15-15 15 0 0-15 15-15 15 0 0-15 15-15 15 0" stroke="#af481f"/><path d="M238 56h30M238 79h30" stroke="#087e84"/><path d="M138 122h-28m0 0 7 5m-7-5 7-5" stroke="#334b66"/></g>
+            <g font-size="13" font-weight="700" font-family="inherit"><text x="92" y="50" fill="#1570c5">R</text><text x="169" y="50" fill="#af481f">L</text><text x="274" y="73" fill="#087e84">C</text><text x="5" y="58" fill="#425a71">Vₛ</text><text x="145" y="140" fill="#425a71">I</text></g>
+          </svg><div class="circuit-note">La misma corriente circula por los tres elementos.</div>
+        </section>
+      </aside>
+      <div class="results" id="results" aria-live="polite" aria-atomic="false">
+        <section class="summary-grid" aria-label="Resultados principales">
+          <article class="card metric"><div class="metric-label">Impedancia <span>|Z|</span></div><div class="metric-value" id="z-main">—</div><div class="metric-detail" id="z-complex">—</div></article>
+          <article class="card metric"><div class="metric-label">Corriente <span>I</span></div><div class="metric-value" id="i-main">—</div><div class="metric-detail" id="i-phase">—</div></article>
+          <article class="card metric resonance-metric"><div class="metric-label">Frecuencia de resonancia <span>f₀</span></div><div class="metric-value" id="f0-main">—</div><div class="metric-detail" id="res-detail">—</div></article>
+        </section>
+        <section class="card phasor-card">
+          <div class="card-heading phasor-heading"><div><h2>Diagrama fasorial de tensiones</h2><p>Referencia angular: corriente I (0°). Escala común en voltios.</p></div><span id="type-pill" class="status-pill">—</span></div>
+          <div class="phasor-layout"><div class="plot-wrap"><svg id="phasor" viewBox="0 0 620 326" role="img" aria-label="Diagrama fasorial de tensiones"></svg></div><div class="phasor-legend"><div class="legend-row"><i class="swatch vr"></i><div><span>V<sub>R</sub> · resistencia</span><strong id="leg-vr">—</strong><small>0°</small></div></div><div class="legend-row"><i class="swatch vl"></i><div><span>V<sub>L</sub> · bobina</span><strong id="leg-vl">—</strong><small>+90°</small></div></div><div class="legend-row"><i class="swatch vc"></i><div><span>V<sub>C</sub> · condensador</span><strong id="leg-vc">—</strong><small>−90°</small></div></div><div class="legend-row"><i class="swatch vs"></i><div><span>V<sub>s</sub> · resultante</span><strong id="leg-vs">—</strong><small id="leg-angle">—</small></div></div></div></div>
+          <div class="plot-footer"><span id="phasor-explanation">—</span><span id="relation" class="formula-inline">Vₛ = Vᵣ + j(Vₗ − V꜀)</span></div>
+        </section>
+        <div class="detail-grid">
+          <section class="card data-card"><div class="card-heading"><div><h2>Impedancia y desfase</h2><p>Reactancias y forma compleja</p></div></div><dl class="data-list"><div><dt>Reactancia inductiva X<sub>L</sub></dt><dd id="xl">—</dd></div><div><dt>Reactancia capacitiva X<sub>C</sub></dt><dd id="xc">—</dd></div><div><dt>Reactancia neta X</dt><dd id="x">—</dd></div><div class="emph"><dt>Z rectangular</dt><dd id="z-rect">—</dd></div><div><dt>Z polar</dt><dd id="z-polar">—</dd></div><div><dt>Corriente I (Vₛ a 0°)</dt><dd id="i-complex">—</dd></div><div><dt>Ángulo φ = θ<sub>V</sub> − θ<sub>I</sub></dt><dd id="phi">—</dd></div></dl></section>
+          <section class="card data-card"><div class="card-heading"><div><h2>Potencias y factor de potencia</h2><p>Valores en régimen sinusoidal</p></div></div><dl class="data-list"><div><dt>Activa P</dt><dd id="p">—</dd></div><div><dt>Reactiva Q</dt><dd id="q">—</dd></div><div><dt>Aparente S</dt><dd id="s">—</dd></div><div class="emph"><dt>Factor de potencia cos φ</dt><dd id="pf">—</dd></div></dl><div class="pf-bar"><div class="pf-track"><div id="pf-fill"></div></div><div class="pf-labels"><span>0</span><span id="pf-behavior">—</span><span>1</span></div></div></section>
+        </div>
+        <details class="card calculations" open><summary><span>Desarrollo de los cálculos</span><span class="summary-action">Ver fórmulas</span></summary><div class="formula-grid"><div><strong>Reactancias</strong><code>X<sub>L</sub> = 2πfL</code><code id="calc-xl">—</code><code>X<sub>C</sub> = 1 / (2πfC)</code><code id="calc-xc">—</code></div><div><strong>Impedancia y corriente</strong><code>Z = R + j(X<sub>L</sub> − X<sub>C</sub>)</code><code id="calc-z">—</code><code>I = V<sub>s</sub> / |Z|</code><code id="calc-i">—</code></div><div><strong>Tensiones parciales</strong><code>V<sub>R</sub> = IR · V<sub>L</sub> = IX<sub>L</sub></code><code>V<sub>C</sub> = IX<sub>C</sub></code><code id="calc-v">—</code></div><div><strong>Potencias</strong><code>P = I²R · Q = I²(X<sub>L</sub> − X<sub>C</sub>)</code><code>S = V<sub>s</sub>I · cos φ = R / |Z|</code><code id="calc-power">—</code></div><div><strong>Resonancia</strong><code>f₀ = 1 / (2π√LC)</code><code id="calc-f0">—</code><code>En f₀: X<sub>L</sub> = X<sub>C</sub>; Z = R</code></div><div><strong>Comprobación de Kirchhoff</strong><code>|V<sub>s</sub>| = √(V<sub>R</sub>² + (V<sub>L</sub> − V<sub>C</sub>)²)</code><code id="calc-kvl">—</code><code id="calc-check">—</code></div></div></details>
+      </div>
+    </div>
+    <footer>FP · Electrónica y telecomunicaciones <span>Modelo RLC serie ideal · magnitudes eficaces (RMS)</span></footer>
+  </main>
+  <script>
+(() => {
+'use strict';
+
+function solve({vs, f, r, l, c, resonance = false}) {
+  if (![vs, f, r, l, c].every(Number.isFinite) || vs < 0 || f <= 0 || r <= 0 || l <= 0 || c <= 0) {
+    throw new RangeError('Introduce valores válidos: Vs ≥ 0; f, R, L y C > 0.');
+  }
+  const f0 = 1 / (2 * Math.PI * Math.sqrt(l * c));
+  const frequency = resonance ? f0 : f;
+  const omega = 2 * Math.PI * frequency;
+  const xl = omega * l;
+  const xc = 1 / (omega * c);
+  const x = resonance || Math.abs(xl - xc) <= 1e-12 * Math.max(xl, xc) ? 0 : xl - xc;
+  const z = Math.hypot(r, x);
+  const phi = Math.atan2(x, r);
+  const i = vs / z;
+  const vr = i * r;
+  const vl = i * xl;
+  const vc = i * xc;
+  const vx = i * x;
+  const p = i * i * r;
+  const q = i * i * x;
+  const s = vs * i;
+  const pf = r / z;
+  const result = {vs, f: frequency, r, l, c, resonance, f0, omega, xl, xc, x, z, phi, degrees: phi * 180 / Math.PI, i, vr, vl, vc, vx, p, q, s, pf, type: x === 0 ? 'resistivo' : x > 0 ? 'inductivo' : 'capacitivo', iRe: i * Math.cos(phi), iIm: -i * Math.sin(phi)};
+  if (!Object.values(result).filter(v => typeof v === 'number').every(Number.isFinite) || f0 <= 0 || xl <= 0 || xc <= 0) throw new RangeError('Los valores quedan fuera del rango numérico del simulador.');
+  return result;
+}
+
+
+const $ = id => document.getElementById(id);
+const keys = ['vs','f','r','l','c'];
+const set = (id, value) => { $(id).textContent = value; };
+const formatter = new Intl.NumberFormat('es-ES',{maximumFractionDigits: 3, useGrouping: false});
+const fmt = n => !Number.isFinite(n) ? '—' : n !== 0 && (Math.abs(n) < .001 || Math.abs(n) >= 1e9) ? n.toExponential(3).replace('.',',').replace('e-','e−') : formatter.format(Object.is(n,-0) ? 0 : n).replace('-', '−');
+const magnitude = (n, family) => {
+  const families = {ohm:[[1e9,'GΩ'],[1e6,'MΩ'],[1e3,'kΩ'],[1,'Ω'],[1e-3,'mΩ'],[1e-6,'µΩ']], A:[[1e3,'kA'],[1,'A'],[1e-3,'mA'],[1e-6,'µA'],[1e-9,'nA']], V:[[1e3,'kV'],[1,'V'],[1e-3,'mV'],[1e-6,'µV'],[1e-9,'nV']], Hz:[[1e9,'GHz'],[1e6,'MHz'],[1e3,'kHz'],[1,'Hz'],[1e-3,'mHz'],[1e-6,'µHz']], W:[[1e6,'MW'],[1e3,'kW'],[1,'W'],[1e-3,'mW'],[1e-6,'µW'],[1e-9,'nW']], var:[[1e6,'Mvar'],[1e3,'kvar'],[1,'var'],[1e-3,'mvar'],[1e-6,'µvar'],[1e-9,'nvar']], VA:[[1e6,'MVA'],[1e3,'kVA'],[1,'VA'],[1e-3,'mVA'],[1e-6,'µVA'],[1e-9,'nVA']]};
+  return n === 0 ? [1,families[family].find(([k])=>k===1)[1]] : families[family].find(([k]) => Math.abs(n)>=k) || families[family].at(-1);
+};
+const eng = (n,family) => {const [k,u]=magnitude(n,family);return `${fmt(n/k)} ${u}`;};
+const complex = (real,imag,family) => {const [k,u]=magnitude(Math.max(Math.abs(real),Math.abs(imag)),family);return `(${fmt(real/k)} ${imag<0?'−':'+'} j${fmt(Math.abs(imag)/k)}) ${u}`;};
+const angle = n => `${fmt(n)}°`;
+const read = k => $(k).value.trim() === '' ? NaN : Number($(k).value)*Number($(`${k}-unit`).value);
+const freqInput = $('f');
+let manualFrequency = freqInput.value, previousMode = false;
+const precise = n => Number(n.toPrecision(14)).toString();
+
+function renderPhasor(a) {
+  const svg=$('phasor');
+  const w=620,h=326,oy=163;
+  const maxY=Math.max(a.vl,a.vc,Math.abs(a.vx));
+  const scale=Math.min(maxY>0?123/maxY:Infinity,a.vr>0?395/a.vr:Infinity);
+  const sc=Number.isFinite(scale)&&scale>0?scale:1;
+  const xReach=a.vr*sc, ox=110+Math.max(0,395-xReach)*.3;
+  const X=v=>ox+v*sc,Y=v=>oy-v*sc;
+  const vx=X(a.vr),vy=Y(a.vx),vlY=Y(a.vl),vcY=Y(-a.vc);
+  const f=n=>Number(n.toFixed(5));
+  const colors={vr:'#1570c5',vl:'#af481f',vc:'#087e84',vs:'#6e3fc5'};
+  const maxVal=Math.max((oy-23)/sc,(w-45-ox)/sc);
+  const unit=Math.pow(10,Math.floor(Math.log10(maxVal/8||1)));
+  const gridVal=[1,2,5,10].map(v=>v*unit).find(v=>v>=maxVal/8)||unit*10;
+  const gridPx=gridVal*sc;
+  const grid=[];
+  if(Number.isFinite(gridPx)&&gridPx>19){
+    for(let i=1;i<=30;i++){
+      const xx=ox+i*gridPx, yy=oy-i*gridPx, yNeg=oy+i*gridPx;
+      if(xx<w-30){grid.push(`<line x1="${f(xx)}" x2="${f(xx)}" y1="23" y2="303"/><text x="${f(xx)}" y="${oy+18}" text-anchor="middle">${fmt(i*gridVal)}</text>`);}
+      if(yy>24){grid.push(`<line x1="42" x2="590" y1="${f(yy)}" y2="${f(yy)}"/><text x="${f(ox-10)}" y="${f(yy+4)}" text-anchor="end">${fmt(i*gridVal)}</text>`);}
+      if(yNeg<303){grid.push(`<line x1="42" x2="590" y1="${f(yNeg)}" y2="${f(yNeg)}"/><text x="${f(ox-10)}" y="${f(yNeg+4)}" text-anchor="end">${fmt(-i*gridVal)}</text>`);}
+    }
+  }
+  const vector=(x,y,k,width=4,dash='') => Math.hypot(x-ox,y-oy)>1 ? `<line x1="${f(ox)}" y1="${oy}" x2="${f(x)}" y2="${f(y)}" stroke="${colors[k]}" stroke-width="${width}" stroke-linecap="round" ${dash?'stroke-dasharray="'+dash+'"':''} marker-end="url(#arrow-${k})"/>` : '';
+  const label=(x,y,t,k,anchor='start')=>`<text x="${f(x)}" y="${f(y)}" font-size="17" font-weight="750" fill="${colors[k]}" text-anchor="${anchor}" paint-order="stroke" stroke="#fbfdff" stroke-width="5" stroke-linejoin="round">${t}</text>`;
+  const phi=a.phi, radius=36;
+  const arc=Math.abs(phi)>.025 && a.vs>0?`<path d="M ${f(ox+radius)} ${oy} A ${radius} ${radius} 0 0 ${phi>0?0:1} ${f(ox+radius*Math.cos(phi))} ${f(oy-radius*Math.sin(phi))}" stroke="#9273bd" stroke-width="1.7" fill="none"/><text x="${f(ox+52*Math.cos(phi/2))}" y="${f(oy-52*Math.sin(phi/2)+(phi>0?-4:11))}" font-size="14" font-weight="700" fill="#6e3fc5" paint-order="stroke" stroke="#fbfdff" stroke-width="4">φ</text>`:'';
+  const noVolt=a.vs===0;
+  const coincident=a.type==='resistivo'||Math.abs(vy-oy)<5;
+  const labels=noVolt?'':label(ox+12,Math.max(23,vlY-9),'Vₗ','vl')+label(ox+12,Math.min(309,vcY+18),'V꜀','vc')+(coincident?label(vx+11,oy-10,'Vₛ = Vᵣ','vs'):label(vx+10,oy+20,'Vᵣ','vr')+label(vx+10,vy+(phi>0?-8:19),'Vₛ','vs'));
+  svg.innerHTML=`<defs>${Object.entries(colors).map(([k,col])=>`<marker id="arrow-${k}" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 10 8"><path d="M0 0 L9 4 L0 8 Z" fill="${col}"/></marker>`).join('')}</defs>
+  <rect x="0" y="0" width="${w}" height="${h}" fill="#fbfdff"/>
+  <g stroke="#e8eef5" stroke-width="1" fill="#73879b" font-family="inherit" font-size="11">${grid.join('').replaceAll('<text ', '<text stroke="none" ')}</g>
+  <g stroke="#9bafbf" stroke-width="1.4" fill="none"><path d="M38 ${oy}H590m-8-4 8 4-8 4M${f(ox)} 303V22m-4 8 4-8 4 8"/></g><g fill="#718599" font-size="13" font-weight="600"><text x="591" y="${oy-12}" text-anchor="end">Re (V)</text><text x="${f(ox-12)}" y="19" text-anchor="end">Im (V)</text><text x="${f(ox-10)}" y="${oy+17}" text-anchor="end">0</text><text x="595" y="310" text-anchor="end" font-size="12">I · referencia 0°</text></g>
+  ${!noVolt&&!coincident?`<g stroke="#9aadc1" stroke-width="1.5" stroke-dasharray="5 5" fill="none"><path d="M ${f(vx)} ${oy} V ${f(vy)} H ${f(ox)}"/></g>`:''}
+  ${vector(ox,vlY,'vl')}${vector(ox,vcY,'vc')}${vector(vx,oy,'vr',coincident?7:4)}${vector(vx,vy,'vs',coincident?2.5:4,coincident?'5 4':'')}${arc}${labels}
+  <circle cx="${f(ox)}" cy="${oy}" r="3.5" fill="#526b83"/>${noVolt?'<text x="310" y="110" fill="#546b83" text-anchor="middle" font-size="17">Vₛ = 0 V · fasores nulos</text>':''}`;
+  svg.setAttribute('aria-label',`Diagrama fasorial: VR ${eng(a.vr,'V')} a 0 grados; VL ${eng(a.vl,'V')} a 90 grados; VC ${eng(a.vc,'V')} a menos 90 grados; Vs ${eng(a.vs,'V')} a ${angle(a.degrees)}.`);
+}
+
+function render(a){
+  set('z-main',eng(a.z,'ohm'));set('z-complex',complex(a.r,a.x,'ohm'));
+  set('i-main',eng(a.i,'A'));set('i-phase',a.i===0?'Corriente nula':`∠ ${angle(-a.degrees)} (Vₛ a 0°)`);
+  set('f0-main',eng(a.f0,'Hz'));set('res-detail',a.type==='resistivo'?'En resonancia · Xₗ = X꜀':`f ${a.f>a.f0?'>':'<'} f₀ · ${a.type}`);
+  set('xl',eng(a.xl,'ohm'));set('xc',eng(a.xc,'ohm'));set('x',eng(a.x,'ohm'));
+  set('z-rect',complex(a.r,a.x,'ohm'));set('z-polar',`${eng(a.z,'ohm')} ∠ ${angle(a.degrees)}`);set('i-complex',complex(a.iRe,a.iIm,'A'));set('phi',angle(a.degrees));
+  set('p',eng(a.p,'W'));set('q',eng(a.q,'var'));set('s',eng(a.s,'VA'));set('pf',fmt(a.pf));$('pf-fill').style.width=`${a.pf*100}%`;
+  set('pf-behavior',a.type==='inductivo'?'Inductivo · I retrasada':a.type==='capacitivo'?'Capacitivo · I adelantada':'Unitario · V e I en fase');
+  const pill=$('type-pill');pill.className=`status-pill ${a.type}`;pill.textContent=a.type==='resistivo'?'Resonancia':a.type==='inductivo'?'Inductivo':'Capacitivo';
+  set('leg-vr',eng(a.vr,'V'));set('leg-vl',eng(a.vl,'V'));set('leg-vc',eng(a.vc,'V'));set('leg-vs',eng(a.vs,'V'));set('leg-angle',a.vs===0?'Fasor nulo':angle(a.degrees));
+  set('phasor-explanation',a.vs===0?'No circula corriente: todas las tensiones parciales son nulas.':a.type==='resistivo'?'Vₗ y V꜀ se cancelan. Vₛ = Vᵣ, en fase con I.':a.type==='inductivo'?'Vₗ > V꜀: la tensión total adelanta a la corriente.':'V꜀ > Vₗ: la tensión total se retrasa respecto de la corriente.');
+  set('calc-xl',`2π · ${fmt(a.f)} · ${fmt(a.l)} = ${eng(a.xl,'ohm')}`);set('calc-xc',`1 / (2π · ${fmt(a.f)} · ${fmt(a.c)}) = ${eng(a.xc,'ohm')}`);
+  set('calc-z',complex(a.r,a.x,'ohm'));set('calc-i',`${fmt(a.vs)} / ${fmt(a.z)} = ${eng(a.i,'A')}`);
+  set('calc-v',`Vᵣ = ${eng(a.vr,'V')} · Vₗ = ${eng(a.vl,'V')} · V꜀ = ${eng(a.vc,'V')}`);
+  set('calc-power',`${eng(a.p,'W')} · ${eng(a.q,'var')} · ${eng(a.s,'VA')}`);
+  set('calc-f0',`1 / (2π√(${fmt(a.l)} · ${fmt(a.c)})) = ${eng(a.f0,'Hz')}`);
+  const recovered=Math.hypot(a.vr,a.vx);set('calc-kvl',`√(${fmt(a.vr)}² + (${fmt(a.vl)} − ${fmt(a.vc)})²) = ${eng(recovered,'V')}`);
+  set('calc-check',`√(P² + Q²) = ${eng(Math.hypot(a.p,a.q),'VA')} = S`);
+  renderPhasor(a);
+}
+
+function update(){
+  const resonance=$('resonance').checked;
+  if(resonance&&!previousMode)manualFrequency=freqInput.value;
+  if(!resonance&&previousMode)freqInput.value=manualFrequency;
+  freqInput.disabled=resonance;
+  $('f-unit').disabled=resonance;
+  $('frequency-hint').hidden=!resonance;
+  previousMode=resonance;
+  try{
+    const data=Object.fromEntries(keys.map(k=>[k,read(k)]));
+    if(resonance)data.f=1;
+    const a=solve({...data,resonance});
+    if(resonance)freqInput.value=precise(a.f/Number($('f-unit').value));
+    $('error').hidden=true;$('results').classList.remove('invalid-results');
+    render(a);
+  }catch(e){
+    $('error').hidden=false;set('error',e instanceof RangeError?e.message:'No es posible calcular el circuito con estos valores.');
+    $('results').classList.add('invalid-results');set('type-pill','Entrada no válida');
+    if(resonance)freqInput.value='';
+  }
+}
+
+$('parameters').addEventListener('submit',e=>e.preventDefault());
+$('parameters').addEventListener('input',update);
+$('parameters').addEventListener('change',update);
+$('reset').addEventListener('click',()=>{
+  const values={vs:['20','1'],f:['5','1000'],r:['4','1000'],l:['150','0.001'],c:['16','0.000000001']};
+  previousMode=false;manualFrequency='5';$('resonance').checked=false;
+  for(const [k,[v,u]] of Object.entries(values)){$(k).value=v;$(`${k}-unit`).value=u;}
+  update();
+});
+update();
+
+})();
+</script>
+</body>
+</html>
